@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Automatic Control Quiz – ชุดเกร็งพิเศษ 40 ข้อ</title>
+<style>
+  :root{
+    --bg: #0b132b;          /* พื้นหลังโทนเข้มสบายตา */
+    --card: #1c2541;        /* การ์ดเข้มแต่ไม่ดำสนิท */
+    --muted: #3a456b;       /* เส้น/กรอบอ่อน */
+    --text: #e7ecf5;        /* ตัวอักษรหลัก */
+    --sub: #b7c2d9;         /* ตัวอักษรรอง */
+    --accent: #21cfa7;      /* เขียวมิ้นท์ */
+    --accent-weak: #21cfa71a;
+    --danger: #ff6b6b;      /* แดงอ่อน */
+    --danger-weak: #ff6b6b1a;
+    --ok: #5ee38a;          /* เขียวผ่าน */
+    --ok-weak: #5ee38a1a;
+    --warn: #ffd166;        /* เหลืองคำเตือน */
+    --shadow: 0 10px 30px rgba(0,0,0,.25);
+    --radius: 16px;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Noto Sans, "Helvetica Neue", Arial, "Apple Color Emoji", "Segoe UI Emoji";
+    background: radial-gradient(1200px 800px at 20% -10%, #0f1b3d, var(--bg)) no-repeat;
+    color:var(--text); line-height:1.5; 
+  }
+  .container{max-width:1000px;margin:32px auto;padding:0 16px}
+  header{
+    display:flex; flex-direction:column; gap:10px; margin-bottom:16px;
+  }
+  h1{font-weight:800; letter-spacing:.2px; margin:0; font-size: clamp(22px, 3.5vw, 34px)}
+  .sub{color:var(--sub)}
+  .panel{
+    background: linear-gradient(180deg, #1b2242, var(--card));
+    border:1px solid var(--muted); border-radius: var(--radius);
+    box-shadow: var(--shadow);
+  }
+  .toolbar{ display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:space-between; padding:14px 16px; border-bottom:1px dashed var(--muted)}
+  .btns{ display:flex; gap:8px; flex-wrap:wrap }
+  button{
+    background: var(--accent);
+    color:#04251d; border:none; border-radius: 12px; padding:10px 14px; font-weight:700; cursor:pointer;
+    transition:.2s ease; box-shadow: 0 2px 0 #0e8f74, 0 6px 16px rgba(33,207,167,.25);
+  }
+  button:hover{ transform: translateY(-1px) }
+  .btn-secondary{ background:#233057; color:var(--text); box-shadow: none; border:1px solid var(--muted) }
+  .btn-danger{ background: var(--danger); color:#2b0b0b; box-shadow: 0 2px 0 #c74b4b, 0 6px 16px rgba(255,107,107,.2) }
+
+  .score{ font-weight:800; color:var(--accent); }
+  .legend{ color:var(--sub); font-size:14px }
+  .legend .dot{ display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:6px; vertical-align:middle }
+  .dot-ok{ background:var(--ok)}
+  .dot-bad{ background:var(--danger)}
+
+  .content{ padding:10px 16px }
+  .q-card{
+    background: #1a2140; border:1px solid #2a3560; border-radius: 14px; padding:14px; margin:14px 0;
+  }
+  .q-title{ font-weight:700; margin-bottom:10px }
+  .options{ display:grid; gap:8px; margin-top:8px }
+  label.option{
+    display:flex; gap:10px; align-items:flex-start; padding:10px; border:1px solid #2d3966; border-radius:12px; cursor:pointer; background:#151c38;
+  }
+  .option input{ margin-top:3px }
+  .feedback{ margin-top:10px; font-size:14px; padding:10px; border-radius:10px; display:none }
+  .feedback.ok{ background: var(--ok-weak); color: var(--ok); border:1px solid #2b6b4b }
+  .feedback.bad{ background: var(--danger-weak); color: var(--danger); border:1px dashed #b45555 }
+  .feedback .correct{ display:inline-block; background: var(--accent-weak); color: var(--accent); padding:2px 8px; border-radius:999px; border:1px solid #188e76; font-weight:700; margin-top:6px }
+  .feedback .chosen{ color:#ffb3b3 }
+  del{ opacity:.9 }
+  .footer-note{ color:var(--sub); text-align:center; margin:18px 0 }
+
+  /* ทำให้คลิกพื้นที่ label ทั้งบล็อคได้ */
+  .option input{ accent-color: var(--accent) }
+
+  /* รองรับจอเล็ก */
+  @media (max-width:600px){
+    .toolbar{ flex-direction:column; align-items:flex-start; gap:12px }
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Automatic Control Quiz – ชุดเกร็งพิเศษ 40 ข้อ</h1>
+      <div class="sub">ทำในหน้าเดียว เสร็จแล้วกด <b>ตรวจข้อสอบ</b> เพื่อดูคะแนน ข้อที่ผิดจะแสดง <b>คำตอบที่คุณเลือก</b> (ขีดฆ่า) และ <b>คำตอบที่ถูกต้อง</b> ให้อัตโนมัติ</div>
+    </header>
+
+    <section class="panel">
+      <div class="toolbar">
+        <div class="legend">
+          <span class="dot dot-ok"></span>ถูก &nbsp;&nbsp; <span class="dot dot-bad"></span>ผิด / ไม่ได้ตอบ
+        </div>
+        <div class="btns">
+          <button id="checkBtn">ตรวจข้อสอบ</button>
+          <button class="btn-secondary" id="showAllBtn">แสดงเฉลยทั้งหมด</button>
+          <button class="btn-danger" id="resetBtn">รีเซ็ต</button>
+        </div>
+      </div>
+      <div class="content" id="quiz"></div>
+    </section>
+
+    <p class="footer-note">ธีมสบายตา พื้นหลังไม่ขาว • สามารถทำซ้ำกี่รอบก็ได้</p>
+  </div>
+
+<script>
+const quizData = [
+  // บทที่ 1
+  {q: "ใครเป็นผู้ประดิษฐ์ Fly-ball Governor", a:["Maxwell","James Watt","Routh","Nyquist"], c:1},
+  {q: "คำว่า ‘ระบบควบคุม’ หมายถึง", a:["ระบบที่ใช้แรงกลควบคุม","ระบบที่ให้ผลลัพธ์ตามค่าที่ต้องการ","ระบบไฟฟ้ากำลัง","ระบบที่ไม่มีสัญญาณรบกวน"], c:1},
+  {q: "ระบบแบบป้อนกลับ (Feedback) ดีกว่า Open-loop ตรงที่", a:["ไม่มี Disturbance","แก้ไขความผิดพลาดระหว่างทำงานได้","ถูกกว่าเสมอ","ใช้พลังงานน้อยกว่า"], c:1},
+  {q: "Routh–Hurwitz Criterion ใช้เพื่อตรวจสอบ", a:["ค่า Overshoot","เสถียรภาพของระบบ","ค่า Gain","เวลา Rise Time"], c:1},
+  {q: "Nyquist Plot ใช้ในงาน", a:["การวิเคราะห์ใน Time Domain","การวิเคราะห์ใน Frequency Domain","การวิเคราะห์ด้วย State Space","การวิเคราะห์ด้วย Bode Plot เท่านั้น"], c:1},
+  {q: "สัญญาณรบกวน (Disturbance) หมายถึง", a:["สัญญาณที่สร้างโดย Controller","สิ่งที่เข้ามาเปลี่ยนผลลัพธ์ของระบบโดยไม่ต้องการ","ค่าความคลาดเคลื่อนใน steady state","ค่า Reference"], c:1},
+  {q: "ตัวอย่าง Open Loop Control คือ", a:["หม้อต้มน้ำที่ตัดอุณหภูมิเอง","ไมโครเวฟตั้งเวลาคงที่","พัดลมที่ปรับความเร็วอัตโนมัติ","แอร์ที่ใช้ Thermostat"], c:1},
+  {q: "คำว่า ‘Stability’ หมายถึง", a:["ระบบสามารถกลับสู่สภาวะสมดุลหลังจากถูกรบกวน","ระบบไม่มี Overshoot","ระบบไม่มี Disturbance","ระบบตอบสนองเร็ว"], c:0},
+  {q: "ถ้า e(t) = 0 หมายถึง", a:["y(t) = r(t)","ค่าผลลัพธ์สูงกว่า Reference","ระบบเสียสมดุล","ระบบไม่มี Feedback"], c:0},
+  {q: "ระบบควบคุมแบบ Open Loop ไม่มีส่วนประกอบใด", a:["Controller","Feedback","Process","Actuator"], c:1},
+
+  // บทที่ 2
+  {q: "PLC ย่อมาจาก", a:["Programmable Logic Controller","Process Logic Control","Parallel Logic Calculator","Process Level Controller"], c:0},
+  {q: "Tachometer Generator ใช้สำหรับวัด", a:["ความเร็วรอบ","อุณหภูมิ","ระยะทาง","แรงดันไฟฟ้า"], c:0},
+  {q: "Thermistor แบบ NTC เมื่ออุณหภูมิเพิ่มขึ้น ความต้านทานจะ", a:["ลดลง","เพิ่มขึ้น","ไม่เปลี่ยน","ขึ้นอยู่กับแรงดัน"], c:0},
+  {q: "RTD ทำจากโลหะใดบ่อยที่สุด", a:["แพลทินัม","เหล็ก","ทองแดง","อะลูมิเนียม"], c:0},
+  {q: "Thermocouple ใช้หลักการ", a:["Seebeck Effect","Joule Effect","Doppler Effect","Hall Effect"], c:0},
+  {q: "Encoder แบบ Incremental ให้สัญญาณ", a:["Pulse","Analog","DC Voltage","ความถี่คงที่"], c:0},
+  {q: "Actuator มีหน้าที่", a:["แปลงสัญญาณควบคุมเป็นการทำงานจริง","ตรวจวัดตำแหน่ง","แปลงไฟฟ้าเป็นความร้อน","ขยายสัญญาณ"], c:0},
+  {q: "ตัวอย่าง Actuator แบบไฟฟ้า", a:["Servo Motor","Hydraulic Cylinder","Pneumatic Piston","Valve แบบ Manual"], c:0},
+  {q: "ปัญหา Noise ในสัญญาณจาก Sensor แก้โดย", a:["ใช้ตัวกรองสัญญาณ (Filter)","เพิ่มแรงดันจ่าย","ใช้สายยาวขึ้น","เพิ่มค่า Gain"], c:0},
+  {q: "Encoder ใช้วัด", a:["ตำแหน่งหรือมุมหมุน","อุณหภูมิ","แรงดัน","ความเร็วลม"], c:0},
+
+  // บทที่ 3
+  {q: "จุดประสงค์หลักของการออกแบบ Controller คือ", a:["ให้ระบบมีเสถียรภาพ","ให้ระบบดูดี","ให้ระบบไม่มี Disturbance","ให้ระบบไม่มี Error"], c:0},
+  {q: "Transient Response คือ", a:["พฤติกรรมของระบบในช่วงเริ่มเปลี่ยนสถานะ","ค่าผิดพลาดใน steady state","การตอบสนองแบบทันที","การตอบสนองในความถี่"], c:0},
+  {q: "Steady State Error คือ", a:["r(t) – y(t) เมื่อเวลาผ่านไปนาน","ความแตกต่างของสัญญาณช่วงแรก","ค่าผิดพลาดเฉลี่ย","ค่าผิดพลาดในความถี่สูง"], c:0},
+  {q: "On-Off Control มีสถานะเอาต์พุตได้กี่แบบ", a:["2","1","3","ไม่จำกัด"], c:0},
+  {q: "ตัวอย่าง On-Off Control ในบ้านคือ", a:["Thermostat แอร์","พัดลม","คอมพิวเตอร์","หลอดไฟ"], c:0},
+  {q: "PID Controller ตัว P หมายถึง", a:["Proportional","Process","Position","Power"], c:0},
+  {q: "PID Controller ตัว I ช่วยเรื่อง", a:["ลด steady-state error","ลด overshoot","ลดเวลา rise time","เพิ่ม error"], c:0},
+  {q: "PID Controller ตัว D ช่วยเรื่อง", a:["ลด overshoot","เพิ่ม steady-state error","เพิ่มเวลา settling","ลด gain"], c:0},
+  {q: "ถ้าใช้ P อย่างเดียว มักจะยังมี", a:["Steady-state error","Overshoot","Undershoot","No Error"], c:0},
+  {q: "การเพิ่มค่า Gain ใน P Controller จะทำให้", a:["ลด steady-state error","เพิ่ม error","ทำให้ error = 0 ทันที","ระบบเสถียรเสมอ"], c:0},
+  {q: "Integral Term มีผล", a:["กำจัด steady-state error","เพิ่ม overshoot","ทำงานเร็วขึ้น","ลด gain"], c:0},
+  {q: "Derivative Term มีผล", a:["ลด overshoot","เพิ่มเวลา rise time","ทำให้ error เป็นศูนย์","เพิ่ม steady-state error"], c:0},
+  {q: "Closed Loop Control คือ", a:["ระบบที่มี Feedback","ระบบที่ไม่มี Feedback","ระบบที่ใช้คนควบคุม","ระบบวงจรเปิด"], c:0},
+  {q: "ตัวอย่าง Feedback Control ในชีวิตประจำวันคือ", a:["เครื่องซักผ้าที่ปรับน้ำตามน้ำหนักผ้า","นาฬิกาทราย","หลอดไฟ","เตารีดธรรมดา"], c:0},
+  {q: "Ziegler–Nichols ใช้เพื่อ", a:["ปรับจูน PID","หาความถี่ธรรมชาติ","วิเคราะห์เสถียรภาพ","วัดความเร็ว"], c:0},
+  {q: "Overshoot หมายถึง", a:["ค่าผลลัพธ์ที่เกินจากค่าที่ต้องการ","ค่าผิดพลาดระยะยาว","การตอบสนองช้า","ไม่มีการแก้ไข"], c:0},
+  {q: "Rise Time คือ", a:["เวลาที่สัญญาณขึ้นจาก 10% ถึง 90% ของค่าที่ต้องการ","เวลาที่สัญญาณลดลง","เวลารวมทั้งหมด","เวลาที่ error เป็นศูนย์"], c:0},
+  {q: "Settling Time คือ", a:["เวลาที่ระบบเข้าสู่ช่วงค่าคงที่ในช่วง ±x% ของค่าที่ต้องการ","เวลาที่เกิด overshoot","เวลาที่ error เป็นศูนย์","เวลาตอบสนองทั้งหมด"], c:0},
+  {q: "ค่า Steady-state error ที่ดีควร", a:["ใกล้ศูนย์","มากกว่า 5%","เท่ากับ reference","เป็นค่าลบ"], c:0},
+  {q: "ระบบควบคุมแบบ PID เป็นระบบแบบ", a:["Closed Loop","Open Loop","Manual","None of the above"], c:0}
+];
+
+function createQuiz(){
+  const host = document.getElementById('quiz');
+  host.innerHTML = '';
+  quizData.forEach((item, idx)=>{
+    const card = document.createElement('div');
+    card.className = 'q-card';
+
+    const title = document.createElement('div');
+    title.className = 'q-title';
+    title.textContent = (idx+1)+'. '+item.q;
+
+    const opts = document.createElement('div');
+    opts.className = 'options';
+
+    item.a.forEach((txt, ai)=>{
+      const id = `q${idx}_${ai}`;
+      const label = document.createElement('label');
+      label.className = 'option';
+      label.setAttribute('for', id);
+
+      const input = document.createElement('input');
+      input.type='radio'; input.name = `q${idx}`; input.id=id; input.value = ai;
+
+      const span = document.createElement('span');
+      span.textContent = txt;
+
+      label.appendChild(input);
+      label.appendChild(span);
+      opts.appendChild(label);
+    });
+
+    const fb = document.createElement('div');
+    fb.className = 'feedback';
+    fb.id = `fb${idx}`;
+
+    card.appendChild(title);
+    card.appendChild(opts);
+    card.appendChild(fb);
+    host.appendChild(card);
+  });
+}
+
+function checkAnswers(showAll=false){
+  let correct = 0;
+  quizData.forEach((q, i)=>{
+    const selected = document.querySelector(`input[name="q${i}"]:checked`);
+    const fb = document.getElementById(`fb${i}`);
+    fb.innerHTML = '';
+
+    // disable options after check
+    document.querySelectorAll(`input[name="q${i}"]`).forEach(el=> el.disabled = true);
+
+    const chosenIdx = selected ? Number(selected.value) : null;
+    if(chosenIdx === q.c){
+      correct++;
+      fb.className = 'feedback ok';
+      fb.style.display = 'block';
+      fb.innerHTML = 'ถูกต้อง ✅';
+    }else{
+      fb.className = 'feedback bad';
+      fb.style.display = 'block';
+      const chosenText = chosenIdx===null ? '<i>ไม่ได้เลือกคำตอบ</i>' : `<del class="chosen">${escapeHTML(q.a[chosenIdx])}</del>`;
+      fb.innerHTML = `ผิด ❌<br>คำตอบที่คุณเลือก: ${chosenText}<br><span class="correct">เฉลยที่ถูก: ${escapeHTML(q.a[q.c])}</span>`;
+    }
+  });
+
+  const total = quizData.length;
+  const scoreBar = document.querySelector('.score');
+  if(!scoreBar){
+    const sc = document.createElement('div');
+    sc.className='sub';
+    sc.innerHTML = `คะแนน: <span class="score">${correct} / ${total}</span>`;
+    document.querySelector('.toolbar').prepend(sc);
+  }else{
+    scoreBar.textContent = `${correct} / ${total}`;
+  }
+}
+
+function showAllAnswers(){
+  quizData.forEach((q,i)=>{
+    const fb = document.getElementById(`fb${i}`);
+    const selected = document.querySelector(`input[name="q${i}"]:checked`);
+    const chosenIdx = selected ? Number(selected.value) : null;
+
+    document.querySelectorAll(`input[name="q${i}"]`).forEach(el=> el.disabled = true);
+
+    if(chosenIdx === q.c){
+      fb.className = 'feedback ok';
+      fb.innerHTML = 'ถูกต้อง ✅';
+    }else{
+      const chosenText = chosenIdx===null ? '<i>ไม่ได้เลือกคำตอบ</i>' : `<del class="chosen">${escapeHTML(q.a[chosenIdx])}</del>`;
+      fb.className = 'feedback bad';
+      fb.innerHTML = `ผิด ❌<br>คำตอบที่คุณเลือก: ${chosenText}<br><span class="correct">เฉลยที่ถูก: ${escapeHTML(q.a[q.c])}</span>`;
+    }
+    fb.style.display = 'block';
+  });
+}
+
+function resetQuiz(){
+  // remove score
+  const scoreBar = document.querySelector('.score');
+  if(scoreBar){
+    const parent = scoreBar.parentElement;
+    parent.remove();
+  }
+  createQuiz();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function escapeHTML(str){
+  return String(str)
+    .replaceAll('&','&amp;')
+    .replaceAll('<','&lt;')
+    .replaceAll('>','&gt;')
+    .replaceAll('"','&quot;')
+    .replaceAll("'",'&#39;');
+}
+
+// init
+createQuiz();
+
+// events
+document.getElementById('checkBtn').addEventListener('click', ()=>checkAnswers(false));
+document.getElementById('showAllBtn').addEventListener('click', showAllAnswers);
+document.getElementById('resetBtn').addEventListener('click', resetQuiz);
+</script>
+</body>
+</html>
